@@ -627,7 +627,7 @@ function openSameContainerWindy() {
   overlay.innerHTML = `
     <div style="background:var(--surface-card-elevated); border-bottom:0.5px solid var(--surface-border); padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
       <div style="display:flex; align-items:center; gap:6px; font-size:0.75rem;">
-        <span style="color:var(--apple-gold); font-weight:bold;">🌪️ Live Radar</span>
+        <span style="color:var(--apple-gold); font-weight:bold;"> Live Radar</span>
         <span style="color:var(--label-primary);">🌡️ ${t.currW.temperature_2m !== undefined ? t.currW.temperature_2m + '°C' : 'N/A'}</span>
       </div>
       <button onclick="event.stopPropagation(); closeWindyOverlay(); switchMode('driving');" style="background:var(--apple-red); color:#fff; border:none; padding:4px 10px; border-radius:9999px; font-size:0.7rem; font-weight:bold; cursor:pointer;">
@@ -893,10 +893,10 @@ function renderMasterCard() {
 
       <!-- High-Contrast Apple Segmented Control for Driving / Walking / Locality / Radar -->
       <div class="map-mode-nav-bar">
-        <button class="map-mode-btn ${currentMode === 'driving' ? 'active-mode' : ''}" onclick="switchMode('driving')">🚗 Driving</button>
-        <button class="map-mode-btn ${currentMode === 'walking' ? 'active-mode' : ''}" onclick="switchMode('walking')">🚶 Walking</button>
-        <button class="map-mode-btn ${currentMode === 'locality' ? 'active-mode' : ''}" onclick="switchMode('locality')">📍 Locality</button>
-        <button class="map-mode-btn ${currentMode === 'radar' ? 'active-mode' : ''}" onclick="switchMode('radar')">🌪️ Radar</button>
+        <button class="map-mode-btn ${currentMode === 'driving' ? 'active-mode' : ''}" onclick="switchMode('driving')"> Driving</button>
+        <button class="map-mode-btn ${currentMode === 'walking' ? 'active-mode' : ''}" onclick="switchMode('walking')"> Walking</button>
+        <button class="map-mode-btn ${currentMode === 'locality' ? 'active-mode' : ''}" onclick="switchMode('locality')"> Locality</button>
+        <button class="map-mode-btn ${currentMode === 'radar' ? 'active-mode' : ''}" onclick="switchMode('radar')"> Radar</button>
       </div>
 
       ${tabSpecificHtml}
