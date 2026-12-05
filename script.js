@@ -242,41 +242,54 @@ function renderAppleVideoShelf() {
 
 function launchVideo(videoId, title, modeKey) {
   const fileMedia = document.getElementById('file-media-preview');
-  const filePlayer = document.getElementById('file-video-player');
-
-  if (modeKey === 'file') {
-    closeMiniplayer();
-    if (fileMedia) fileMedia.style.display = 'block';
-    if (filePlayer && videoId) {
-      if (!filePlayer.getAttribute('src') || !filePlayer.src.endsWith(videoId)) {
-        filePlayer.src = videoId;
-        filePlayer.load();
-      }
-      filePlayer.play().catch(() => {});
-    }
-    return;
-  }
-
-  if (filePlayer) filePlayer.pause();
+  const inlinePlayer = document.getElementById('file-video-player');
+  if (inlinePlayer) inlinePlayer.pause();
   if (fileMedia) fileMedia.style.display = 'none';
+
   if (videoId) {
-    launchMiniplayer(videoId, title);
+    launchMiniplayer(videoId, title, modeKey);
     const ticker = document.getElementById('headphones-ticker');
     if (ticker) ticker.style.display = 'flex';
   }
 }
 
-function launchMiniplayer(videoId, title) {
+function launchMiniplayer(videoId, title, modeKey = 'video') {
   const mini = document.getElementById('apple-miniplayer');
   const iframe = document.getElementById('miniplayer-iframe');
+  const miniVideo = document.getElementById('miniplayer-video');
   const titleEl = document.getElementById('miniplayer-channel-title');
+  const badgeEl = mini?.querySelector('.miniplayer-badge');
 
-  if (iframe) iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&enablejsapi=1`;
+  if (modeKey === 'file') {
+    if (iframe) { iframe.src = ''; iframe.style.display = 'none'; }
+    if (miniVideo) {
+      miniVideo.style.display = 'block';
+      if (!miniVideo.getAttribute('src') || !miniVideo.src.endsWith(videoId)) {
+        miniVideo.src = videoId;
+        miniVideo.load();
+      }
+      miniVideo.play().catch(() => {});
+    }
+    if (badgeEl) badgeEl.innerHTML = 'MEDIA';
+  } else {
+    if (miniVideo) {
+      miniVideo.pause();
+      miniVideo.removeAttribute('src');
+      miniVideo.load();
+      miniVideo.style.display = 'none';
+    }
+    if (iframe) {
+      iframe.style.display = 'block';
+      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&enablejsapi=1`;
+    }
+    if (badgeEl) badgeEl.innerHTML = '<span class="live-dot" style="display:inline-block; width:6px; height:6px;"></span> LIVE';
+  }
+
   if (titleEl) titleEl.innerText = title;
   if (mini) mini.classList.remove('hidden');
 
   const saved = JSON.parse(localStorage.getItem('tc_pip_dims') || 'null');
-  if (saved && saved.width && saved.height) {
+  if (saved && saved.width && saved.height && mini) {
     mini.style.width = `${Math.min(saved.width, window.innerWidth - 20)}px`;
     mini.style.height = `${Math.min(saved.height, window.innerHeight - 50)}px`;
   }
@@ -285,7 +298,14 @@ function launchMiniplayer(videoId, title) {
 function closeMiniplayer() {
   const mini = document.getElementById('apple-miniplayer');
   const iframe = document.getElementById('miniplayer-iframe');
-  if (iframe) iframe.src = "";
+  const miniVideo = document.getElementById('miniplayer-video');
+  if (iframe) iframe.src = '';
+  if (miniVideo) {
+    miniVideo.pause();
+    miniVideo.removeAttribute('src');
+    miniVideo.load();
+    miniVideo.style.display = 'none';
+  }
   if (mini) mini.classList.add('hidden');
 }
 
