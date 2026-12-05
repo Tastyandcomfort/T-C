@@ -37,7 +37,7 @@ const channelStreams = [
   { id: '_1FpcN1U_KY', mode: 'muslim', name: 'Holy Khuran', category: 'Spiritual', isLive: false },
   { id: 'dmgsOBr2lAA', mode: 'christian', name: 'Holy Bibul', category: 'Spiritual', isLive: false },
   { id: 'U71NrLiWWjI', mode: 'law', name: 'Constitution of India', category: 'Civics & Law', isLive: false },
-  { id: 'filename.mp4', mode: 'file', name: 'Media Showcase', category: 'T&C Media', isLive: false }
+  { id: 'Choose_which_hole_to_enjoy_first_23675333.mp4', mode: 'file', name: 'Media Showcase', category: 'T&C Media', isLive: false }
 ];
 
 let allModesData = { driving: [], walking: [] };
