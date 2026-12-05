@@ -226,7 +226,9 @@ function renderAppleVideoShelf() {
   carousel.innerHTML = channelStreams.map(c => `
     <div class="video-shelf-card apple-squircle" onclick="launchVideo('${c.id}', '${c.name}', '${c.mode}')">
       <div class="card-thumb-wrap">
-        ${c.id ? `<img src="https://img.youtube.com/vi/${c.id}/hqdefault.jpg" alt="${c.name}" onerror="handleImgError(this, 'tv')" />` : `<img src="Audi RS5.jpg" alt="${c.name}" onerror="handleImgError(this, 'image')" />`}
+        ${(c.id && c.mode !== 'file')
+          ? `<img src="https://img.youtube.com/vi/${c.id}/hqdefault.jpg" alt="${c.name}" onerror="handleImgError(this, 'tv')" />`
+          : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--surface-input);color:var(--apple-gold);font-size:2rem;"><i class="fa-solid fa-film"></i></div>`}
         ${c.isLive ? '<div class="card-live-chip"><span class="live-pulse" style="width:5px; height:5px;"></span> LIVE</div>' : ''}
         <div class="card-play-overlay"><i class="fa-solid fa-play"></i></div>
       </div>
@@ -239,15 +241,28 @@ function renderAppleVideoShelf() {
 }
 
 function launchVideo(videoId, title, modeKey) {
+  const fileMedia = document.getElementById('file-media-preview');
+  const filePlayer = document.getElementById('file-video-player');
+
+  if (modeKey === 'file') {
+    closeMiniplayer();
+    if (fileMedia) fileMedia.style.display = 'block';
+    if (filePlayer && videoId) {
+      if (!filePlayer.getAttribute('src') || !filePlayer.src.endsWith(videoId)) {
+        filePlayer.src = videoId;
+        filePlayer.load();
+      }
+      filePlayer.play().catch(() => {});
+    }
+    return;
+  }
+
+  if (filePlayer) filePlayer.pause();
+  if (fileMedia) fileMedia.style.display = 'none';
   if (videoId) {
-    const fileMedia = document.getElementById('file-media-preview');
-    if (fileMedia) fileMedia.style.display = 'none';
     launchMiniplayer(videoId, title);
     const ticker = document.getElementById('headphones-ticker');
     if (ticker) ticker.style.display = 'flex';
-  } else {
-    const fileMedia = document.getElementById('file-media-preview');
-    if (fileMedia) fileMedia.style.display = 'block';
   }
 }
 
